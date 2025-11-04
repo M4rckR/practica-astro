@@ -1,0 +1,13 @@
+---
+
+    interface Props {
+        usuario: string;
+    }
+
+    const { usuario }: Props = Astro.props;
+---
+<header>
+    <h1>Header</h1> 
+    <p class="font-black">Hola {usuario.toUpperCase()}</p>
+    
+</header> 

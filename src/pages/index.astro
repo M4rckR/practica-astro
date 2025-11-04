@@ -1,0 +1,15 @@
+---
+    import Layout from "../layouts/Layout.astro";
+    import image from "../assets/bg_home.jpg";
+    import { Image } from "astro:assets";
+    Image
+---
+
+<Layout>
+    <h1>Hello World</h1>
+    <p>parrafo de prueba</p>
+    
+    <a href="/nosotros">Nosotros</a>
+    <a href="/tienda">Tienda</a>
+    <Image src={image} alt="coffee"/>
+</Layout>
