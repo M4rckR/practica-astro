@@ -1,15 +1,29 @@
 ---
     import Layout from "../layouts/Layout.astro";
-    import image from "../assets/bg_home.jpg";
-    import { Image } from "astro:assets";
-    Image
+    import bg from "../assets/bg_home.jpg"
+import CategoryItemLabel from "@/components/ui/CategoryItemLabel.astro";
+
 ---
 
-<Layout>
-    <h1>Hello World</h1>
-    <p>parrafo de prueba</p>
+<Layout 
+    title="Inicio" 
+    subtitle="Disfruta una deliciosa taza de café" 
+    bgImage={bg.src}
     
-    <a href="/nosotros">Nosotros</a>
-    <a href="/tienda">Tienda</a>
-    <Image src={image} alt="coffee"/>
+>
+
+    <h2 class="text-coffee-500 text-center text-lg font-black uppercase after:coffee-icon">
+        Conoce más 
+        <span class="text-coffee-900 block text-4xl font-black uppercase">Sobre nosotros</span>
+    </h2>    
+
+    <p class="text-center mt-10">Desde 1939, nuestra cafetería ha sido un rincón acogedor donde el buen café y la comida hecha con cariño son protagonistas. Aquí no solo vienes a disfrutar de una bebida: vienes a saborear el resultado de décadas de dedicación, recetas caseras y una selección cuidadosa de ingredientes frescos y de calidad.</p>
+
+    <p class="text-center mt-10">En cada plato y en cada taza encontrarás el equilibrio perfecto entre tradición y sabor. Desde nuestro café artesanal hasta nuestros desayunos, almuerzos y repostería, todo está preparado con productos naturales, sin atajos ni artificios.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+        <CategoryItemLabel text="Café" icon="icon_coffee.svg" />
+        <CategoryItemLabel text="Postres" icon="icon_dessert.svg" />
+        <CategoryItemLabel text="Té" icon="icon_tea.svg" />
+    </div>
 </Layout>

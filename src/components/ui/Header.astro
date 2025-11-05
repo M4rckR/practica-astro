@@ -1,13 +1,31 @@
 ---
-
+    import Logo from "@/assets/logo.svg"
+    import MainNav from "./MainNav.astro";
     interface Props {
-        usuario: string;
+        bgImage: string;
+        subtitle: string;
     }
 
-    const { usuario }: Props = Astro.props;
+    const { bgImage, subtitle }: Props = Astro.props;
 ---
-<header>
-    <h1>Header</h1> 
-    <p class="font-black">Hola {usuario.toUpperCase()}</p>
-    
+
+<header
+    class="min-h-72 relative pb-72"
+>
+    <div
+        class="absolute inset-0 bg-center bg-cover"
+        style={{backgroundImage: `url(${bgImage})`}}
+    > </div>
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 max-w-7xl px-4 mx-auto py-3">
+        <div class="flex flex-col items-center justify-between gap-8 lg:gap-0 lg:flex-row lg:items-center">
+            <a href="/">
+                <Logo class="w-72" />
+            </a>
+            <MainNav />
+        </div>
+
+        <h1 class="text-4xl text-white text-center uppercase font-black mt-12">{subtitle}</h1>
+    </div>
 </header> 
