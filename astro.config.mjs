@@ -8,4 +8,7 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
+    image: {
+        domains: ['coffeeshop.local'],
+    }
 });
